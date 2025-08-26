@@ -1,10 +1,11 @@
 'use client';
-import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
 import Topbar from '@/components/Topbar';
 import TripItinerary from '@/components/TripItinerary';
+import { Plan } from '@/type';
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 const toTitleCase = (text: string) =>
   text
@@ -20,11 +21,10 @@ const TripDetailsPage = () => {
     dates: string;
     budget: string;
     totalDays: number;
-    plan: any;
+    plan: Plan;
     isCached?: boolean;
     cachedAt?: string;
   } | null>(null);
-  console.log('🚀 ~ TripDetailsPage ~ tripDetails:', tripDetails);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,10 +33,6 @@ const TripDetailsPage = () => {
       try {
         const destination = searchParams.get('destination');
         const dates = searchParams.get('dates') || '';
-        console.log(
-          '🚀 ~ fetchTripDetails ~ dates:',
-          decodeURIComponent(dates)
-        );
         const budget = searchParams.get('budget');
         const totalDays = searchParams.get('totalDays');
         const planData = searchParams.get('plan');
@@ -44,7 +40,7 @@ const TripDetailsPage = () => {
         const cachedAt = searchParams.get('cachedAt');
 
         if (destination && dates && budget && totalDays) {
-          let plan: any = null;
+          let plan: Plan = null;
 
           if (planData) {
             try {

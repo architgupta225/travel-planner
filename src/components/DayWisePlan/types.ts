@@ -11,5 +11,4 @@ export type DayWisePlanPropsT = {
   actIdx: number;
   activityItem: Activity;
   destination: string;
-  
 };

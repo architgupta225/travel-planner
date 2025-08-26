@@ -1,51 +1,9 @@
 'use client';
-import {
-  Calendar,
-  Dot,
-  Sparkle,
-  Sparkles,
-  Wallet,
-  Database,
-} from 'lucide-react';
-import React, { useEffect, useState } from 'react';
-import DayWisePlan from '../DayWisePlan';
+import { Activity, BudgetSummary, DayPlan, Plan } from '@/type';
+import { Calendar, Dot, Sparkles, Wallet } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import BudgetChart from '../BudgetChart';
-
-type Cost = Record<string, number | string | undefined>;
-
-type Activity = {
-  activity: string;
-  place?: string;
-  icon?: string;
-  cost?: Cost;
-};
-
-type DayPlan = {
-  day: number;
-  theme: string;
-  activities?: Activity[];
-};
-
-type BudgetSummary = {
-  accommodation: number;
-  transport: number;
-  food: number;
-  entry_fees: number;
-  shopping: number;
-  other: number;
-  contingency: number;
-};
-
-type Plan = {
-  title?: string;
-  description?: string;
-  currency?: string;
-  total_budget: number;
-  travel_tips?: string[];
-  daily_itinerary: DayPlan[];
-  budget_summary?: BudgetSummary;
-  note: string;
-};
+import DayWisePlan from '../DayWisePlan';
 
 type TripDetails = {
   destination: string;
@@ -75,8 +33,6 @@ const TripItinerary = ({ tripDetails }: { tripDetails: TripDetails }) => {
 
     registerChartJS();
   }, []);
-
-  console.log('🚀 ~ TripItinerary ~ tripDetails:', tripDetails);
 
   // Create budget chart data from the actual budget summary
   const createBudgetChartData = (budgetSummary: BudgetSummary) => {
@@ -120,7 +76,7 @@ const TripItinerary = ({ tripDetails }: { tripDetails: TripDetails }) => {
     };
   };
 
-  const budgetChartData = tripDetails.plan.budget_summary
+  const budgetChartData = tripDetails.plan?.budget_summary
     ? createBudgetChartData(tripDetails.plan.budget_summary)
     : null;
 
@@ -142,7 +98,7 @@ const TripItinerary = ({ tripDetails }: { tripDetails: TripDetails }) => {
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-2">
         <div className="w-full lg:col-span-2">
-          {tripDetails.plan.daily_itinerary.map(
+          {tripDetails.plan?.daily_itinerary.map(
             (item: DayPlan, index: number) => (
               <div className="bg-white p-4 mt-3 rounded-lg" key={index}>
                 <div className="font-semibold flex">
@@ -168,7 +124,7 @@ const TripItinerary = ({ tripDetails }: { tripDetails: TripDetails }) => {
           <div className="bg-white p-4 mt-3 rounded-lg h-min">
             <div className="font-semibold text-lg ">Smart Suggestions</div>
             <ul className="mx-4">
-              {tripDetails.plan.travel_tips?.map(
+              {tripDetails.plan?.travel_tips?.map(
                 (tip: string, index: number) => (
                   <div key={index} className="flex gap-2 items-center">
                     <Sparkles size={12} />
@@ -186,7 +142,7 @@ const TripItinerary = ({ tripDetails }: { tripDetails: TripDetails }) => {
       </div>
       <div className="bg-white rounded-lg my-2 p-2">
         <div className="font-semibold text-sm">Note:</div>
-        <div className="text-xs">{tripDetails.plan.note}</div>
+        <div className="text-xs">{tripDetails.plan?.note}</div>
       </div>
     </div>
   );

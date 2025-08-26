@@ -5,7 +5,7 @@ import { Plan } from '@/type';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 
 const toTitleCase = (text: string) =>
   text
@@ -14,7 +14,8 @@ const toTitleCase = (text: string) =>
     .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
     .join(' ');
 
-const TripDetailsPage = () => {
+// Component that uses useSearchParams
+const TripDetailsContent = () => {
   const searchParams = useSearchParams();
   const [tripDetails, setTripDetails] = useState<{
     destination: string;
@@ -108,6 +109,24 @@ const TripDetailsPage = () => {
       <Topbar />
       <TripItinerary tripDetails={tripDetails} />
     </div>
+  );
+};
+
+// Main page component with Suspense boundary
+const TripDetailsPage = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0077C8] mx-auto"></div>
+            <p className="mt-4 text-gray-600">Loading your travel plan...</p>
+          </div>
+        </div>
+      }
+    >
+      <TripDetailsContent />
+    </Suspense>
   );
 };
 

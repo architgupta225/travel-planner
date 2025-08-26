@@ -52,7 +52,7 @@ const TripDetailsContent = () => {
           }
 
           setTripDetails({
-            destination: toTitleCase(destination),
+            destination: toTitleCase(decodeURIComponent(destination)),
             dates: decodeURIComponent(dates),
             budget,
             totalDays: parseInt(totalDays),
